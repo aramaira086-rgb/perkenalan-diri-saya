@@ -1,212 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Perkenalan Diri — [Nama Anda]</title>
-  <meta name="description" content="Halaman perkenalan diri sederhana, responsif, dan mudah disesuaikan." />
-  <style>
-    :root{
-      --bg:#0f1724; /* gelap */
-      --card:#0b1220;
-      --accent:#6ee7b7; /* hijau lembut */
-      --muted:#9aa6bd;
-      --glass: rgba(255,255,255,0.04);
-      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,#071024 0%, #071428 60%);color:#e6eef6;min-height:100vh}
-    .container{max-width:1000px;margin:36px auto;padding:24px}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perkenalan Diri</title>
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    margin:0; padding:0;
+    background:#e7c6c7; /* dusty pink background */
+    color:#4a3f3f; /* soft brown text for dusty pink */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+  }
+  .card{
+    background:#f2d6d7; /* lighter dusty pink card */
+    padding:25px;
+    border-radius:10px;
+    width:320px;
+    text-align:center;
+    animation: fadeIn 1s ease-out;
+  }
+  h1{
+    font-size:22px;
+    margin-bottom:10px;
+    animation: slide 0.7s ease-out;
+  }
+  p{
+    line-height:1.6;
+  }
+  @keyframes fadeIn{
+    from{opacity:0;} to{opacity:1;}
+  }
+  @keyframes slide{
+    from{opacity:0; transform:translateY(-15px);} 
+    to{opacity:1; transform:translateY(0);} 
+  }
+  /* Efek hati */
+  .hearts{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    overflow:hidden;
+  }
 
-    header{display:flex;gap:20px;align-items:center}
-    .avatar{width:140px;height:140px;border-radius:18px;overflow:hidden;flex:0 0 140px;background:linear-gradient(135deg,var(--glass), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.04)}
-    .avatar img{width:100%;height:100%;object-fit:cover}
-    h1{margin:0;font-size:28px}
-    p.lead{margin:6px 0 0;color:var(--muted)}
+  .heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    color:#ff6f91;
+    animation: floatUp 4s linear infinite;
+  }
 
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
-
-    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:20px}
-    .section{margin-bottom:12px}
-    h2{margin:0 0 10px;font-size:18px}
-    ul{padding-left:18px;margin:0;color:var(--muted)}
-
-    .skills{display:flex;flex-wrap:wrap;gap:8px}
-    .chip{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
-
-    .contact-card{position:sticky;top:28px}
-    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
-    .btn-accent{background:linear-gradient(90deg,var(--accent), #34d399);color:#052017}
-    .btn-ghost{border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted)}
-
-    form label{display:block;font-size:13px;margin-top:10px;color:var(--muted)}
-    input[type=text], input[type=email], textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:6px}
-    textarea{min-height:100px;resize:vertical}
-
-    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
-
-    /* responsive */
-    @media (max-width:880px){
-      .grid{grid-template-columns:1fr}
-      .avatar{width:110px;height:110px;flex:0 0 110px}
-      .contact-card{position:relative;top:auto}
-    }
-  
-    /* ANIMASI */
-    @keyframes fadeInUp {
-      0% {opacity:0; transform:translateY(20px);} 
-      100% {opacity:1; transform:translateY(0);} 
-    }
-    @keyframes fadeIn {
-      0%{opacity:0;} 100%{opacity:1;}
-    }
-    @keyframes scaleIn {
-      0%{transform:scale(.8); opacity:0;} 
-      100%{transform:scale(1); opacity:1;}
-    }
-
-    .card, header, .avatar img{
-      animation: fadeInUp .7s ease forwards;
-    }
-    .avatar img:hover{
-      transform: scale(1.06);
-      transition:.3s ease;
-    }
-    h1, .lead{
-      animation: fadeIn 1s ease;
-    }
-    .chip{
-      animation: scaleIn .5s ease;
-    }
-    .btn:hover{
-      transform: translateY(-3px);
-      transition:.2s;
-      box-shadow:0 6px 18px rgba(0,0,0,.3);
-    }
-  </style>
+  @keyframes floatUp{
+    0%{transform:translateY(0) scale(1); opacity:1;}
+    100%{transform:translateY(-120vh) scale(1.4); opacity:0;}
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header class="card">
-      <div style="display:flex;gap:18px;align-items:center">
-        <div class="avatar">
-          <!-- Ganti src dengan foto Anda -->
-          <img src="https://via.placeholder.com/400x400.png?text=Foto+Anda" alt="Foto Anda" />
-        </div>
-        <div>
-          <h1>[Nama Anda] — Perkenalan Diri</h1>
-          <p class="lead">Halo! Saya seorang [profesi / pelajar] yang tertarik pada [bidang]. Saya suka membuat proyek, belajar hal baru, dan berkolaborasi.</p>
-          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-accent" href="#contact">Hubungi Saya</a>
-            <a class="btn btn-ghost" href="#about">Tentang</a>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="grid">
-      <main>
-        <section class="card section" id="about">
-          <h2>Tentang Saya</h2>
-          <p style="color:var(--muted);margin-top:8px;line-height:1.6">Perkenalkan, nama saya <strong>[Nama Anda]</strong>. Saya berasal dari [kota/daerah]. Saat ini saya bekerja / belajar di [tempat]. Minat saya termasuk [sebutkan minat]. Berikut ringkasan singkat latar belakang saya:</p>
-          <ul style="margin-top:12px">
-            <li>Pendidikan: [SMA / Universitas / Kursus] — [Jurusan] (tahun)</li>
-            <li>Pengalaman: [pekerjaan/proyek singkat]</li>
-            <li>Hobi: [mis. membaca, coding, fotografi]</li>
-          </ul>
-        </section>
-
-        <section class="card section" id="skills">
-          <h2>Kemampuan & Tools</h2>
-          <div class="skills" style="margin-top:10px">
-            <span class="chip">HTML &amp; CSS</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">React</span>
-            <span class="chip">Python</span>
-            <span class="chip">Git</span>
-            <span class="chip">Desain UI/UX</span>
-          </div>
-        </section>
-
-        <section class="card section" id="projects">
-          <h2>Proyek Pilihan</h2>
-          <p style="color:var(--muted);margin-top:8px">Berikut beberapa proyek yang pernah saya kerjakan:</p>
-          <ul style="margin-top:10px;color:var(--muted)">
-            <li><strong>Proyek A</strong> — Deskripsi singkat proyek, teknologi yang digunakan, dan peran Anda.</li>
-            <li><strong>Proyek B</strong> — Deskripsi singkat lainnya.</li>
-          </ul>
-        </section>
-
-      </main>
-
-      <aside class="contact-card">
-        <div class="card">
-          <h2>Kontak</h2>
-          <p style="color:var(--muted);margin-top:6px">Ingin menghubungi saya? Isi formulir di bawah atau gunakan tombol untuk mengunduh CV.</p>
-          <div style="margin-top:10px;display:flex;gap:8px">
-            <a class="btn btn-accent" href="#contact">Kirim Pesan</a>
-            <a class="btn btn-ghost" href="#" onclick="downloadCV()">Unduh CV</a>
-          </div>
-
-          <form id="contact" style="margin-top:12px" onsubmit="handleSubmit(event)">
-            <label for="name">Nama</label>
-            <input id="name" type="text" placeholder="Nama Anda" required />
-
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="email@contoh.com" required />
-
-            <label for="message">Pesan</label>
-            <textarea id="message" placeholder="Tulis pesan singkat..." required></textarea>
-
-            <button type="submit" class="btn btn-accent" style="margin-top:12px">Kirim</button>
-          </form>
-
-          <div style="margin-top:12px;color:var(--muted);font-size:13px">
-            <div>📍 [Kota Anda]</div>
-            <div>✉️ <a href="mailto:email@contoh.com" style="color:inherit;text-decoration:underline">email@contoh.com</a></div>
-          </div>
-        </div>
-
-        <div style="height:18px"></div>
-        <div class="card">
-          <h2>Sosial</h2>
-          <p style="color:var(--muted);margin-top:6px">Terhubung melalui:</p>
-          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-            <a class="chip" href="#">LinkedIn</a>
-            <a class="chip" href="#">GitHub</a>
-            <a class="chip" href="#">Instagram</a>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <footer>
-      Dibuat dengan ♥ • Ubah konten ini untuk menyesuaikan perkenalan Anda.
-    </footer>
+  <div class="card">
+    <h1>Halo, Saya Azzahra salsabil humaira</h1>
+    <p>Perkenalkan, saya adalah seorang mahasiswa dari Universitas Panca Budi yang tertarik pada bidang Teknologi informasi. Saya suka belajar hal baru dan mengembangkan kemampuan diri.</p>
   </div>
+  <div class="hearts" id="hearts"></div>
 
   <script>
-    // Tombol unduh CV sederhana (mengunduh file dummy teks). Ganti dengan link file CV Anda.
-    function downloadCV(){
-      const data = 'Nama: [Nama Anda]\nRingkasan: ...\nKontak: email@contoh.com';
-      const blob = new Blob([data], {type: 'text/plain'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'CV-[NamaAnda].txt';
-      document.body.appendChild(a); a.click();
-      a.remove(); URL.revokeObjectURL(url);
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤";
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.animationDuration = (3 + Math.random()*2) + "s";
+
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(()=> heart.remove(), 5000);
     }
 
-    function handleSubmit(e){
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const msg = document.getElementById('message').value.trim();
-      if(!name || !email || !msg){ alert('Lengkapi semua kolom.'); return; }
-      // Untuk saat ini kita hanya menunjukkan ringkasan. Integrasikan backend / email service jika ingin mengirim.
-      alert('Pesan terkirim!\n\nNama: '+name+'\nEmail: '+email+'\nPesan: '+msg);
-      e.target.reset();
-    }
+    setInterval(createHeart, 500);
   </script>
 </body>
 </html>
