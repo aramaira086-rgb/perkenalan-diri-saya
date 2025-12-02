@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Romantic Surprise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f3c9d2; 
+            font-family: "Poppins", sans-serif;
+            overflow: hidden;
+            transition: opacity 0.8s ease;
+        }
+
+        /* Slide container */
+        .slide {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Button */
+        .btn-next {
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: #b56b7b;
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-next:hover {
+            background: #9e5566;
+            transform: scale(1.05);
+        }
+
+        /* Floating hearts */
+        .love {
+            position: fixed;
+            font-size: 20px;
+            animation: floatUp 3s linear infinite;
+            color: rgba(255, 50, 100, 0.8);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.8); opacity: 0; }
+        }
+
+        /* Slide 2 text pop */
+        @keyframes popText {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Burst hearts */
+        @keyframes burst {
+            0% { transform: scale(0.2); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Bigger glitter */
+        .glitter {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 0 12px rgba(255,255,255,0.9);
+            animation: glitterAnim 1.6s ease-out forwards;
+        }
+
+        @keyframes glitterAnim {
+            0% { transform: scale(0.3); opacity: 1; }
+            100% { transform: scale(1.8) translateY(-40px); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MUSIC -->
+    <audio id="bgm" src="ytmp3free.cc_cigarettes-after-sex-sunsetz-lyrics-tiktok-song-youtubemp3free.org.mp3" autoplay loop></audio>
+
+    <!-- SLIDE 1 -->
+    <div class="slide" id="slide1">
+        <h1 style="color:#7b4b4b; font-size: 32px; font-weight: 600;">
+            Hai sayang... <br>
+            kalo pencet tombol di bawah, ada kejutan lho ❤️
+        </h1>
+
+        <button class="btn-next" onclick="goToSlide2()">Ke Kejutan ➜</button>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide hidden" id="slide2">
+        <h1 style="color:#7b4b4b; font-size: 34px; animation: popText 1s ease forwards;">
+            I love you more than anything ❤️
+        </h1>
+    </div>
+
+<script>
+    /* Fade-in music */
+    const bgm = document.getElementById("bgm");
+    bgm.volume = 0;
+    let v = 0;
+    let fadeIn = setInterval(() => {
+        if (v < 0.35) {
+            v += 0.01;
+            bgm.volume = v;
+        } else {
+            clearInterval(fadeIn);
+        }
+    }, 120);
+
+    /* Move to slide 2 with fade transition */
+    function goToSlide2() {
+        document.body.style.opacity = 0;
+        setTimeout(() => {
+            document.getElementById("slide1").classList.add("hidden");
+            document.getElementById("slide2").classList.remove("hidden");
+            document.body.style.opacity = 1;
+            burstHearts();
+        }, 600);
+    }
+
+    /* Floating hearts (continuous) */
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "love";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }, 700);
+
+    /* Burst hearts on slide 2 */
+    function burstHearts() {
+        for (let i = 0; i < 25; i++) {
+            setTimeout(() => {
+                let heart = document.createElement("div");
+                heart.className = "love";
+                heart.innerHTML = "❤";
+                heart.style.fontSize = "25px";
+                heart.style.left = (window.innerWidth / 2 - 50 + Math.random()*100) + "px";
+                heart.style.top = (window.innerHeight / 2 - 20 + Math.random()*40) + "px";
+                heart.style.animation = "burst 1s ease forwards";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }, i * 80);
+        }
+    }
+
+    /* Glitter generator */
+    function makeGlitter() {
+        let g = document.createElement("div");
+        g.className = "glitter";
+        g.style.left = Math.random() * window.innerWidth + "px";
+        g.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(g);
+        setTimeout(() => g.remove(), 1600);
+    }
+    setInterval(makeGlitter, 200);
+
+</script>
+
+</body>
+</html>
